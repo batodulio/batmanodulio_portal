@@ -9,7 +9,7 @@ export default function Credentials() {
   return (
     <Section
       id="credentials"
-      label="02 — Credentials"
+      label="02. Credentials"
       title={
         <>
           Certifications, honors & <span className="text-grad-warm">education</span>.
@@ -17,7 +17,7 @@ export default function Credentials() {
       }
     >
       <div className="space-y-5">
-        {/* Celebration moment — P&G CEO Award */}
+        {/* Celebration moment for the P&G CEO Award */}
         <div className="grad-celebrate relative overflow-hidden rounded-[20px] border border-white/15 p-6 shadow-[0_14px_36px_rgba(26,86,196,0.28)] sm:p-7">
           <span className="blob blob-soft bg-white/15 -top-8 right-8 h-24 w-24" aria-hidden />
           <span className="blob blob-soft bg-white/10 -right-6 -bottom-10 h-28 w-28" aria-hidden />

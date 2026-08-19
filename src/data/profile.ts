@@ -1,6 +1,6 @@
 /**
  * Single source of truth for all site content.
- * Every fact below comes from Profile.pdf (LinkedIn export) — nothing invented.
+ * Every fact below comes from Profile.pdf (LinkedIn export), and nothing is invented.
  */
 
 export const profile = {
@@ -13,7 +13,7 @@ export const profile = {
   location: "Metro Manila, Philippines",
   linkedin: "https://www.linkedin.com/in/batmanodulio",
   summary:
-    "Experienced in Digital Product Management, Data Management, Project Management, and IT Operations. Recognized for agility, a growth mindset, and strong leadership in collaborating with diverse global teams and stakeholders.",
+    "I lead digital products that help real operations run better. I work across product, data, and delivery so ideas become useful, reliable systems.",
   batLine: "…and yes, I am Batman. Can you guess my brother's name?",
 };
 
@@ -27,17 +27,17 @@ export const pillars: Pillar[] = [
   {
     title: "IT Product Manager",
     kicker: "Strategy → Delivery",
-    body: "Product strategy and delivery for global supply chain technology — warehouse platforms in distribution centers worldwide, owned from roadmap to Total Cost of Ownership.",
+    body: "I turn operational problems into product decisions that improve flow, service, and value across global supply chains.",
   },
   {
     title: "Technology Leader",
     kicker: "Cloud & Architecture",
-    body: "Cloud solution architect by background — Azure platforms, TOGAF-aligned standards, and security compliance stewarded at global scale.",
+    body: "I build secure, scalable systems with cloud architecture, standards, and governance that actually hold up in the real world.",
   },
   {
-    title: "Software Builder",
-    kicker: "Engineering Roots",
-    body: "APIs, CI/CD, QA automation, and data visualization — plus published deep-learning research on Philippine language accent recognition.",
+    title: "Full Stack Engineer",
+    kicker: "Frontend to backend",
+    body: "I build from UI to APIs, from data to operations. I work with APIs, CI/CD, QA automation, and data visualization, so I know what is buildable and how it lands in production.",
   },
 ];
 
@@ -59,9 +59,9 @@ export const passionProjects: PassionProject[] = [
     logo: "icebrk-logo.png",
     tagline: "Launch a ready-made, fully brandable party game in minutes.",
     description:
-      "A web platform of customizable icebreaker and party games for corporate events, schools, and social gatherings — each game ships with a live Game Arena, a customization studio, and shared utilities like timers, team setup, and scorecards. Library spans Jeopardy, Would You Rather, Two Truths and a Lie, Bingo, and Scavenger Hunt.",
-    tech: ["React", "Vite", "TypeScript", "Vercel"],
-    liveUrl: "https://icebrk.vercel.app/",
+      "A web platform for customizable icebreaker and party games. Each game includes a live Game Arena, a customization studio, and tools like timers, team setup, and scorecards. The library includes Jeopardy, Would You Rather, Two Truths and a Lie, Bingo, and Scavenger Hunt.",
+    tech: ["React", "Vite", "TypeScript", "Azure", "Entra ID"],
+    liveUrl: "https://icebrk-app-hueqcwb2frfygefy.southeastasia-01.azurewebsites.net/",
     liveLabel: "Play it live",
     repoUrl: "https://github.com/batodulio/icebrk",
     accent: "blue",
@@ -259,14 +259,14 @@ export const certifications = [
   "Microsoft Certified: Azure Developer Associate",
   "Certified SAFe® 5 Scrum Master",
   "Microsoft Certified: Azure Fundamentals",
-  "API — Postman Student Expert",
+  "API, Postman Student Expert",
   "Microsoft Innovative Educator",
 ];
 
-/** Featured recognition — rendered as a celebration moment. */
+/** Featured recognition, rendered as a celebration moment. */
 export const ceoAward = {
   title: "P&G CEO Award",
-  detail: "Recipient for FY 2023–24 — the highest form of recognition at Procter & Gamble.",
+  detail: "Recipient for FY 2023–24, the highest form of recognition at Procter & Gamble.",
 };
 
 export const honors = [
@@ -312,16 +312,16 @@ export interface SpeakingEngagement {
 export const speaking: SpeakingEngagement[] = [
   {
     role: "Guest Speaker",
-    event: "Honors' Assembly — National University Philippines, Dasmariñas",
+    event: "Honors' Assembly, National University Philippines, Dasmariñas",
     detail:
-      "Spoke to Senior High School honorees and their families, sharing the journey from student to young professional.",
+      "Spoke to Senior High School honorees and their families about the journey from student to young professional.",
     url: "https://www.linkedin.com/posts/batmanodulio_maraming-salamat-national-university-philippines-ugcPost-7353978745390600193-3oMh/",
   },
   {
     role: "Commencement Speaker",
-    event: "Senior High School Graduation — National University Laguna (2023)",
+    event: "Senior High School Graduation, National University Laguna (2023)",
     detail:
-      "Delivered the commencement address, reminding graduates that they possess “a superpower called GRIT” — and that they are the heroes of their own stories.",
+      "Delivered the commencement address, reminding graduates that they carry a superpower called GRIT and that they are the heroes of their own stories.",
     url: "https://www.linkedin.com/posts/batmanodulio_nationaluniversityph-educationthatworks-ugcPost-7095085866506735616-h_-Y/",
   },
 ];

@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 type Theme = "light" | "dark";
 
 export function ThemeToggle() {
-  // Boot in light mode; the toggle applies for the current visit only.
-  const [theme, setTheme] = useState<Theme>("light");
+  // Boot in dark mode for the first visit, then respect the toggle state.
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;

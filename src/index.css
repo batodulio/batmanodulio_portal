@@ -6,7 +6,7 @@
   --font-display: "Baloo 2", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
-  /* Brand palette — deliberately limited to three hues: blue, green, orange */
+  /* Brand palette with three core hues: blue, green, and orange */
   --color-blue: #1a56c4;
   --color-blue-soft: #3f82e6;
   --color-orange: #ec6b1e;
@@ -14,7 +14,7 @@
   --color-green: #00a651;
   --color-green-soft: #2fbd72;
 
-  /* Light theme (default) — clean, professional Cloud White */
+  /* Light theme uses a clean, professional cloud-white palette */
   --color-page: #fbfbfd;
   --color-card: #ffffff;
   --color-ink: #1c2233;
@@ -104,7 +104,7 @@ body {
 
 .card {
   background: var(--glass-bg);
-  /* Slight frost only — keeps content behind the glass readable, not hazy. */
+  /* Slight frost keeps the glass readable without feeling heavy. */
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
   border: 1px solid var(--glass-border);
@@ -112,7 +112,7 @@ body {
   box-shadow: var(--glass-shadow);
 }
 
-/* Gradient fills — restrained tonal blends within the three brand hues */
+/* Gradient fills use restrained blends within the brand palette */
 .grad-blue {
   background-image: linear-gradient(120deg, #1a56c4, #3f82e6);
 }
@@ -146,8 +146,8 @@ body {
   color: transparent;
 }
 
-/* Large ambient blobs render soft behind the glass — lightened so the
-   background reads as a subtle wash rather than a heavy blur. */
+/* Large ambient blobs sit softly behind the glass to keep the
+   background subtle instead of heavy. */
 .blob-soft {
   filter: blur(30px);
 }

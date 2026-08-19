@@ -8,7 +8,7 @@ export default function Skills() {
   return (
     <Section
       id="skills"
-      label="04 — Skills"
+      label="04. Skills"
       title={
         <>
           Skills & <span className="text-grad-warm">technical range</span>.

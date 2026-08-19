@@ -41,7 +41,7 @@ export default function Home() {
                 <span className="blob bg-green -bottom-1 left-1 h-3 w-3" aria-hidden />
               </div>
               <p className="max-w-56 font-display text-[11px] font-bold tracking-[3px] text-blue uppercase sm:max-w-none">
-                IT Product Manager · Technology Leader · Software Builder
+                IT Product Manager · Technology Leader · Full Stack Engineer
               </p>
             </motion.div>
 
@@ -55,8 +55,8 @@ export default function Home() {
             </motion.h1>
 
             <motion.p variants={item} className="mt-5 max-w-xl text-sm leading-relaxed text-soft sm:text-base">
-              Integrating <strong className="font-semibold text-ink">people, process, and technology</strong> to
-              deliver measurable operational excellence across global supply chains — from {profile.location}.
+              I connect <strong className="font-semibold text-ink">people, process, and technology</strong> to make
+              complex operations work better, from {profile.location} to global supply chains.
             </motion.p>
 
             <motion.p variants={item} className="mt-3 flex items-center gap-2 text-sm font-medium text-green italic">

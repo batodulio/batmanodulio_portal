@@ -64,7 +64,7 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      label="03 — Passion projects"
+      label="03. Passion projects"
       title={
         <>
           Built <span className="text-grad-warm">after hours</span>.
@@ -77,7 +77,7 @@ export default function Projects() {
         ))}
       </div>
 
-      {/* Off the clock — a personal aside, kept slim so the section stays compact */}
+      {/* Off the clock, a short personal aside to keep the section lean */}
       <div className="card relative mt-5 flex items-center gap-4 overflow-hidden p-4 sm:gap-6 sm:p-5">
         <span className="blob bg-orange -top-8 -right-8 h-20 w-20 opacity-90" aria-hidden />
         <img

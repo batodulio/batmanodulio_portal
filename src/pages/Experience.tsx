@@ -56,7 +56,7 @@ export default function Experience() {
   return (
     <Section
       id="experience"
-      label="01 — Experience"
+      label="01. Experience"
       title={
         <>
           From engineer to <span className="text-grad-warm">product owner</span>.

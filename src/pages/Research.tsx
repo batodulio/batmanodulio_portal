@@ -8,7 +8,7 @@ export default function Research() {
   return (
     <Section
       id="research"
-      label="05 — Research"
+      label="05. Research"
       title={
         <>
           Published <span className="text-grad-warm">work</span>.
