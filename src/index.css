@@ -1,56 +1,75 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 @theme {
-  --font-display: "Baloo 2", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  /* Brand palette with three core hues: blue, green, and orange */
-  --color-blue: #1a56c4;
-  --color-blue-soft: #3f82e6;
-  --color-orange: #ec6b1e;
-  --color-orange-soft: #f79433;
-  --color-green: #00a651;
-  --color-green-soft: #2fbd72;
+  /* These defaults are the night band. Every band below re-declares them, so
+     `text-fg`, `text-muted`, `border-rule` and friends follow whichever band
+     they happen to sit in — one set of utilities, two palettes. */
+  --color-bg: #0a0a0b;
+  --color-fg: #ffffff;
+  --color-muted: #9a9aa0;
+  --color-rule: #26262b;
+  --color-raised: #141416;
+  /* `signal` is the accent for text and strokes; `signal-fill` is the same hue
+     tuned for surfaces. They split on the day band, where a yellow bright
+     enough to fill a panel is far too pale to read as small type on white. */
+  --color-signal: #ffc61a;
+  --color-signal-fill: #ffc61a;
 
-  /* Light theme uses a clean, professional cloud-white palette */
-  --color-page: #fbfbfd;
-  --color-card: #ffffff;
-  --color-ink: #1c2233;
-  --color-soft: #5f6672;
-  --color-line: #e9ecf2;
+  /* Fixed anchors — these never flip, so anything painted on the signal hue
+     can safely take `abyss` for its text. */
+  --color-abyss: #0a0a0b;
+  --color-white: #ffffff;
+
+  --radius-panel: 14px;
 }
 
-:root {
-  color-scheme: light;
-  --shadow-chunky: 0 6px 0 rgba(28, 34, 51, 0.06);
-  --glare: rgba(26, 86, 196, 0.05);
-  --glass-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72));
-  --glass-border: rgba(28, 34, 51, 0.08);
-  --glass-shadow: 0 10px 30px rgba(28, 34, 51, 0.07);
-  /* Clean diagonal gradient wash through the three brand hues */
-  --page-bg: linear-gradient(140deg, #e4edfb 0%, #fbfbfd 44%, #f1f7f1 66%, #fdece0 100%);
+/* ---------- Alternating bands ----------
+   Sections alternate night/day down the page. The theme toggle inverts which
+   polarity starts, so the alternation holds either way. */
+
+.band-a,
+[data-theme="light"] .band-b {
+  --color-bg: #0a0a0b;
+  --color-fg: #ffffff;
+  --color-muted: #9a9aa0;
+  --color-rule: #26262b;
+  --color-raised: #141416;
+  --color-signal: #ffc61a;
+  --color-signal-fill: #ffc61a;
+  --beam: rgba(255, 198, 26, 0.5);
+  --beam-mid: rgba(255, 198, 26, 0.3);
+  --beam-pool: rgba(255, 198, 26, 0.14);
+  --beam-key: rgba(255, 198, 26, 0.4);
+  --beam-cast: rgba(0, 0, 0, 0.55);
+  --beam-lit: rgba(255, 226, 150, 0.34);
+  --beam-shade: rgba(3, 3, 4, 0.46);
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
-  /* Readable variants of the brand hues for text/labels on dark surfaces */
-  --color-blue: #6c9bff;
-  --color-blue-soft: #4f82ea;
-  --color-green: #2fbd72;
-  --color-orange: #f79433;
-  --color-page: #171a26;
-  --color-card: #232838;
-  --color-ink: #f4f6fb;
-  --color-soft: #a9b0c0;
-  --color-line: #333a4d;
-  --shadow-chunky: 0 6px 0 rgba(0, 0, 0, 0.28);
-  --glare: rgba(255, 255, 255, 0.05);
-  --glass-bg: linear-gradient(150deg, rgba(45, 51, 71, 0.6), rgba(30, 35, 50, 0.42));
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
-  --page-bg: linear-gradient(140deg, #182741 0%, #12141d 46%, #131a17 66%, #201811 100%);
+.band-b,
+[data-theme="light"] .band-a {
+  --color-bg: #ffffff;
+  --color-fg: #0a0a0b;
+  --color-muted: #5f5f66;
+  --color-rule: #e5e5e9;
+  --color-raised: #fafafa;
+  --color-signal: #8a7200;
+  --color-signal-fill: #f2c40c;
+  --beam: rgba(180, 140, 10, 0.24);
+  --beam-mid: rgba(180, 140, 10, 0.14);
+  --beam-pool: rgba(180, 140, 10, 0.07);
+  --beam-key: rgba(205, 165, 20, 0.3);
+  --beam-cast: rgba(28, 22, 4, 0.24);
+  --beam-lit: rgba(255, 232, 165, 0.4);
+  --beam-shade: rgba(30, 24, 6, 0.26);
+}
+
+.band-a,
+.band-b {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
 }
 
 html,
@@ -60,19 +79,22 @@ body,
 }
 
 html {
-  background-color: var(--color-page);
-  /* Single compact page: the document scrolls, anchors jump smoothly. */
+  background-color: #0a0a0b;
+  color-scheme: dark;
   scroll-behavior: smooth;
-  /* Guard against stray horizontal overflow. Kept on the root scroller (not an
-     inner wrapper) so the sticky nav still freezes to the top on scroll. */
+  /* Guard against stray horizontal overflow. Kept on the root scroller so the
+     sidebar and section anchors still behave. */
   overflow-x: hidden;
 }
 
+[data-theme="light"] {
+  background-color: #ffffff;
+  color-scheme: light;
+}
+
 body {
-  @apply text-ink font-body antialiased;
-  background: var(--page-bg);
-  background-attachment: fixed;
-  transition: color 0.35s ease;
+  @apply font-body antialiased;
+  margin: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -81,167 +103,176 @@ body {
   }
 }
 
-/* Native cursor is hidden only while the JS bat cursor is mounted. */
-@media (hover: hover) and (pointer: fine) {
-  .custom-cursor,
-  .custom-cursor * {
-    cursor: none !important;
-  }
-}
-
 ::selection {
-  background: var(--color-blue);
-  color: #fff;
+  background: var(--color-signal);
+  color: var(--color-abyss);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-orange);
+  outline: 2px solid var(--color-signal);
   outline-offset: 3px;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
-/* ---------- Surfaces ---------- */
+/* ---------- Surfaces ----------
+   No glass and no blur. A panel is a flat fill with a hairline rule; most of
+   the page uses rules alone and no panel at all. */
 
-.card {
-  background: var(--glass-bg);
-  /* Slight frost keeps the glass readable without feeling heavy. */
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  box-shadow: var(--glass-shadow);
+.panel {
+  background-color: var(--color-raised);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-panel);
 }
 
-/* Gradient fills use restrained blends within the brand palette */
-.grad-blue {
-  background-image: linear-gradient(120deg, #1a56c4, #3f82e6);
-}
-.grad-green {
-  background-image: linear-gradient(120deg, #00934a, #2fbd72);
-}
-.grad-orange {
-  background-image: linear-gradient(120deg, #d95e17, #f79433);
-}
-.grad-celebrate {
-  background-image: linear-gradient(130deg, rgba(20, 66, 152, 0.96), rgba(26, 86, 196, 0.9));
-}
-.grad-feature {
-  background-image: linear-gradient(135deg, rgba(20, 66, 152, 0.96), rgba(63, 130, 230, 0.9));
-}
-.grad-feature-green {
-  background-image: linear-gradient(135deg, rgba(0, 130, 64, 0.96), rgba(47, 189, 114, 0.9));
+.fill-signal {
+  background-color: var(--color-signal-fill);
+  color: var(--color-abyss);
 }
 
-.text-grad {
-  background-image: linear-gradient(100deg, #1a56c4, #3f82e6 55%, #00a651);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+/* ---------- Bat-signal ----------
+   A disc of light with the emblem silhouetted in it, thrown up behind the
+   portrait. It pulses slowly, the way a signal being held on a target does. */
 
-.text-grad-warm {
-  background-image: linear-gradient(100deg, #d95e17, #f79433);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Large ambient blobs sit softly behind the glass to keep the
-   background subtle instead of heavy. */
-.blob-soft {
-  filter: blur(30px);
-}
-
-/* ---------- Confetti shapes (brand shape language) ---------- */
-
-.blob {
+.bat-signal {
   position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(15rem, 62vw, 21rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--beam) 0%,
+    var(--beam-mid) 38%,
+    var(--beam-pool) 56%,
+    transparent 72%
+  );
   pointer-events: none;
+  animation: signal-pulse 3.6s ease-in-out infinite;
 }
 
-.tri {
-  position: absolute;
-  width: 0;
-  height: 0;
-  pointer-events: none;
+/* The emblem is a hole punched in the light, so it takes the band's ground. */
+.bat-signal-mark {
+  width: 82%;
+  color: var(--color-bg);
+  opacity: 0.88;
+  filter: blur(1px);
 }
 
-@keyframes bob-a {
+@keyframes signal-pulse {
   0%,
   100% {
-    transform: translateY(0);
+    opacity: 1;
   }
   50% {
-    transform: translateY(-14px);
+    opacity: 0.68;
   }
 }
-@keyframes bob-b {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
-  }
-  50% {
-    transform: translateY(10px) scale(1.05);
-  }
-}
-
-.bob-a {
-  animation: bob-a 7s ease-in-out infinite;
-}
-.bob-b {
-  animation: bob-b 9s ease-in-out infinite;
-}
-
-/* ---------- Internal panel scrolling (page itself never scrolls) ---------- */
-
-.panel-scroll {
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-blue) transparent;
-}
-.panel-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-.panel-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.panel-scroll::-webkit-scrollbar-thumb {
-  background: var(--color-blue);
-  border-radius: 8px;
-}
-
-/* ---------- Marquee ---------- */
-
-.marquee {
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 0.6rem;
-  animation: marquee 30s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* ---------- Motion safety ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .bob-a,
-  .bob-b,
-  .marquee-track {
+  .bat-signal {
+    animation: none;
+  }
+}
+
+/* ---------- Lit portrait ----------
+   Warm key light on the near side, shadow thrown down-right. */
+
+.flashlight-photo {
+  box-shadow:
+    -6px -6px 26px var(--beam-key),
+    14px 18px 40px var(--beam-cast);
+}
+
+/* Shading pass over the image — lit cheek, shadowed far side. */
+.flashlight-shade {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 26% 22%, var(--beam-lit), transparent 56%),
+    linear-gradient(146deg, transparent 40%, var(--beam-shade) 100%);
+}
+
+/* ---------- Rail textures ----------
+   A strip at the foot of the sidebar that drifts, and swaps shape as you move
+   between sections. Each shape is an SVG tile used as a mask, so the fill is
+   just the band's signal colour.
+
+   Drift is a transform of exactly one tile, which lands the pattern back on
+   itself — seamless. The layer is inset past the container on every side so
+   the travel never exposes an edge. */
+
+.tex-fade {
+  color: var(--color-signal);
+  mask-image: linear-gradient(to bottom, transparent, black 60%);
+}
+
+.tex-shape {
+  position: absolute;
+  inset: -28px;
+  background-color: currentColor;
+  opacity: 0.34;
+  mask-repeat: repeat;
+  animation: tex-drift var(--tex-dur, 7s) linear infinite;
+}
+
+@keyframes tex-drift {
+  to {
+    transform: translate(var(--tex-x, 0), var(--tex-y, 0));
+  }
+}
+
+.tex-dots {
+  --tex-x: 14px;
+  --tex-y: 14px;
+  --tex-dur: 7s;
+  mask-size: 14px 14px;
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14'><circle cx='7' cy='7' r='2.2' fill='%23000'/></svg>");
+}
+
+.tex-squares {
+  --tex-x: 16px;
+  --tex-dur: 6s;
+  mask-size: 16px 16px;
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><rect x='4.5' y='4.5' width='7' height='7' fill='%23000'/></svg>");
+}
+
+.tex-circles {
+  --tex-y: -18px;
+  --tex-dur: 8s;
+  mask-size: 18px 18px;
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18'><circle cx='9' cy='9' r='5.5' fill='none' stroke='%23000' stroke-width='1.6'/></svg>");
+}
+
+.tex-hexagons {
+  --tex-x: -20px;
+  --tex-dur: 9s;
+  mask-size: 20px 20px;
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><path d='M17 10 13.5 16.1 6.5 16.1 3 10 6.5 3.9 13.5 3.9Z' fill='none' stroke='%23000' stroke-width='1.5'/></svg>");
+}
+
+.tex-infinity {
+  --tex-x: 24px;
+  --tex-dur: 7.5s;
+  mask-size: 24px 14px;
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='14'><path d='M12 7C12 2.6 5 2.6 5 7C5 11.4 12 11.4 12 7C12 2.6 19 2.6 19 7C19 11.4 12 11.4 12 7Z' fill='none' stroke='%23000' stroke-width='1.5'/></svg>");
+}
+
+.tex-triangles {
+  --tex-y: 16px;
+  --tex-dur: 6.5s;
+  mask-size: 18px 16px;
+  mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='16'><path d='M9 3 15.5 13.5 2.5 13.5Z' fill='none' stroke='%23000' stroke-width='1.5'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tex-shape {
     animation: none;
   }
 }

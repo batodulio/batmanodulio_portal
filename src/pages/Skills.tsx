@@ -1,54 +1,45 @@
+import type { ComponentType } from "react";
 import { Section } from "../components/Section";
-import { TiltCard } from "../components/TiltCard";
+import { Stagger, Row } from "../components/Motion";
+import { Target, Cloud, Workflow, Shield } from "../components/Icons";
 import { topSkills, skillGroups } from "../data/profile";
 
-const GROUP_ACCENTS = ["var(--color-blue)", "var(--color-green)", "var(--color-orange)"];
+const GROUP_ICONS: Record<string, ComponentType<{ className?: string }>> = {
+  "Product & Delivery": Target,
+  "Cloud & Platform": Cloud,
+  "Data & APIs": Workflow,
+  "Governance & Operations": Shield,
+};
 
 export default function Skills() {
   return (
     <Section
       id="skills"
-      label="04. Skills"
-      title={
-        <>
-          Skills & <span className="text-grad-warm">technical range</span>.
-        </>
-      }
+      band="band-a"
+      label="04 · Skills"
+      title="Skills and technical range."
+      intro={`Most called on for ${topSkills.join(", ")}.`}
     >
-      <div className="space-y-5">
-        <div className="card flex flex-wrap items-center gap-2.5 p-4 sm:p-5">
-          <span className="font-display text-[11px] font-bold tracking-[3px] text-orange uppercase">Top skills</span>
-          {topSkills.map((skill) => (
-            <span key={skill} className="grad-orange rounded-full px-4 py-1.5 font-display text-xs font-bold text-white">
-              {skill}
-            </span>
-          ))}
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          {skillGroups.map((group, i) => (
-            <TiltCard key={group.title} className="h-full">
-              <div className="relative overflow-hidden p-5" style={{ borderTop: `6px solid ${GROUP_ACCENTS[i % GROUP_ACCENTS.length]}` }}>
-                <span
-                  className="blob -right-8 -bottom-8 h-16 w-16 opacity-90"
-                  style={{ background: GROUP_ACCENTS[i % GROUP_ACCENTS.length] }}
-                  aria-hidden
-                />
-                <h3 className="font-display text-base font-bold text-ink">{group.title}</h3>
-                <div className="relative mt-3 flex max-w-[94%] flex-wrap gap-1.5">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full bg-line px-3 py-1 text-xs font-medium text-ink transition-colors hover:bg-blue hover:text-white"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+      <Stagger className="border-t border-rule" gap={0.09}>
+        {skillGroups.map((group) => {
+          const Icon = GROUP_ICONS[group.title] ?? Target;
+          return (
+            <Row key={group.title} className="border-b border-rule py-4 sm:flex sm:gap-10">
+              <h3 className="flex items-center gap-2.5 font-display text-[15px] font-semibold text-fg sm:w-52 sm:shrink-0">
+                <Icon className="w-4.5 shrink-0 text-signal" />
+                {group.title}
+              </h3>
+              <div className="mt-3 flex flex-wrap gap-2 sm:mt-0">
+                {group.skills.map((skill) => (
+                  <span key={skill} className="rounded-full border border-rule px-3 py-1 text-[13px] text-muted">
+                    {skill}
+                  </span>
+                ))}
               </div>
-            </TiltCard>
-          ))}
-        </div>
-      </div>
+            </Row>
+          );
+        })}
+      </Stagger>
     </Section>
   );
 }

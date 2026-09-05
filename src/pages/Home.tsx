@@ -1,140 +1,108 @@
-import { motion } from "framer-motion";
-import { TiltCard } from "../components/TiltCard";
-import { Magnetic } from "../components/Magnetic";
-import { BatIcon } from "../components/BatIcon";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Linkedin } from "../components/Icons";
-import { profile, pillars, techMarquee } from "../data/profile";
-
-const PILLAR_ACCENTS = ["var(--color-blue)", "var(--color-green)", "var(--color-orange)"];
-const TAG_STYLES = ["bg-blue text-white", "bg-green text-white", "bg-orange text-white"];
+import { BatSignal } from "../components/BatSignal";
+import { Skyline } from "../components/Skyline";
+import { profile, pillars } from "../data/profile";
 
 const stagger = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
 };
 
 const item = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 18 },
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const } },
 };
 
 export default function Home() {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  // The skyline drifts up a little slower than the page, for depth.
+  const skylineY = useTransform(scrollYProgress, [0, 1], ["0%", "-28%"]);
+
   return (
-    <section id="home" className="scroll-mt-24">
-      <div className="mx-auto flex w-full max-w-6xl flex-col px-6 pt-6 sm:px-8 lg:min-h-[calc(100dvh-5.5rem)]">
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          animate="show"
-          className="grid flex-1 content-center gap-8 py-4 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-10"
-        >
-          {/* ---------- Intro ---------- */}
-          <div className="relative">
-            <motion.div variants={item} className="mb-4 flex items-center gap-4">
-              <div className="relative shrink-0">
+    <section id="home" ref={ref} className="band-a relative overflow-hidden">
+      <motion.div
+        style={reduce ? undefined : { y: skylineY }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 text-fg sm:h-52"
+        aria-hidden
+      >
+        <Skyline className="h-full w-full" />
+      </motion.div>
+
+      <div className="relative mx-auto w-full max-w-4xl px-5 pt-12 pb-20 sm:px-10 sm:pt-14 lg:pt-16 lg:pb-24">
+        <motion.div variants={stagger} initial="hidden" animate="show">
+          <div className="flex flex-col items-center text-center">
+            {/* Lit by the signal thrown up behind the portrait */}
+            <motion.div variants={item} className="relative isolate w-fit">
+              <BatSignal />
+              <div className="flashlight-photo relative h-28 w-28 overflow-hidden rounded-full sm:h-32 sm:w-32">
                 <img
                   src={`${import.meta.env.BASE_URL}batman-photo-formal.jpg`}
                   alt="Portrait of Batman Odulio"
-                  className="h-20 w-20 rounded-full border-4 border-blue object-cover shadow-[0_5px_0_rgba(34,34,59,0.15)] sm:h-24 sm:w-24"
+                  className="h-full w-full object-cover"
                 />
-                <span className="blob bg-orange -top-1 -right-1 h-4 w-4" aria-hidden />
-                <span className="blob bg-green -bottom-1 left-1 h-3 w-3" aria-hidden />
+                <span className="flashlight-shade" aria-hidden />
               </div>
-              <p className="max-w-56 font-display text-[11px] font-bold tracking-[3px] text-blue uppercase sm:max-w-none">
-                IT Product Manager · Technology Leader · Full Stack Engineer
-              </p>
             </motion.div>
 
             <motion.h1
               variants={item}
-              className="font-display text-5xl leading-[1.05] font-extrabold text-ink sm:text-6xl xl:text-7xl"
+              className="mt-6 font-display text-5xl leading-[1.05] font-extrabold tracking-tight text-signal uppercase sm:text-6xl"
             >
-              Batman
-              <br />
-              <span className="text-grad">Odulio</span>
+              Batman Odulio
             </motion.h1>
 
-            <motion.p variants={item} className="mt-5 max-w-xl text-sm leading-relaxed text-soft sm:text-base">
-              I connect <strong className="font-semibold text-ink">people, process, and technology</strong> to make
-              complex operations work better, from {profile.location} to global supply chains.
+            <motion.p variants={item} className="mt-3 font-display text-base font-semibold text-fg sm:text-lg">
+              IT Product Manager · Technology Leader · Full Stack Engineer
             </motion.p>
 
-            <motion.p variants={item} className="mt-3 flex items-center gap-2 text-sm font-medium text-green italic">
-              <BatIcon className="w-6" />
+            <motion.p variants={item} className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">
+              I connect <span className="font-semibold text-fg">people, process, and technology</span> to make complex
+              operations work better, from {profile.location} to global supply chains.
+            </motion.p>
+
+            <motion.p variants={item} className="mt-2 text-[15px] text-muted italic">
               {profile.batLine}
             </motion.p>
 
-            <motion.div variants={item} className="relative mt-7 flex flex-wrap items-center gap-3">
-              {/* confetti dots near CTAs, per the brand guide */}
-              <span className="blob bg-orange -top-5 left-36 h-3 w-3" aria-hidden />
-              <span className="blob bg-green -bottom-4 left-16 h-2.5 w-2.5" aria-hidden />
-              <Magnetic>
-                <a
-                  href="#experience"
-                  className="grad-blue group inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-display text-sm font-bold text-white shadow-[0_8px_24px_rgba(26,86,196,0.4)] transition-transform hover:-translate-y-0.5"
-                >
-                  Explore the work
-                  <ArrowUpRight className="w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-              </Magnetic>
-              <Magnetic>
-                <a
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="grad-orange inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-display text-sm font-bold text-white shadow-[0_8px_24px_rgba(236,107,30,0.38)] transition-transform hover:-translate-y-0.5"
-                >
-                  <Linkedin className="w-4" />
-                  Connect on LinkedIn
-                </a>
-              </Magnetic>
+            <motion.div variants={item} className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#experience"
+                className="fill-signal group inline-flex items-center gap-2 rounded-full px-6 py-3 font-display text-sm font-semibold transition-transform hover:-translate-y-0.5"
+              >
+                Explore the Work
+                <ArrowUpRight className="w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-rule px-6 py-3 font-display text-sm font-semibold text-fg transition-colors hover:border-signal hover:text-signal"
+              >
+                <Linkedin className="w-4" />
+                Connect on LinkedIn
+              </a>
             </motion.div>
           </div>
 
-          {/* ---------- Three identities, one mission ---------- */}
-          <div className="flex flex-col gap-3.5">
-            <motion.p variants={item} className="font-display text-[11px] font-bold tracking-[3px] text-soft uppercase">
-              Three identities. One mission.
-            </motion.p>
-            {pillars.map((pillar, i) => (
-              <motion.div key={pillar.title} variants={item}>
-                <TiltCard>
-                  <div className="relative overflow-hidden p-5" style={{ borderTop: `6px solid ${PILLAR_ACCENTS[i]}` }}>
-                    <span
-                      className="blob -right-8 -bottom-8 h-20 w-20 opacity-90"
-                      style={{ background: PILLAR_ACCENTS[i] }}
-                      aria-hidden
-                    />
-                    <p
-                      className="font-display text-[10px] font-bold tracking-[2px] uppercase"
-                      style={{ color: PILLAR_ACCENTS[i] }}
-                    >
-                      {pillar.kicker}
-                    </p>
-                    <h3 className="mt-1 font-display text-lg font-bold text-ink">{pillar.title}</h3>
-                    <p className="relative mt-1.5 max-w-[92%] text-[13px] leading-relaxed text-soft">{pillar.body}</p>
-                  </div>
-                </TiltCard>
-              </motion.div>
+          {/* Three identities, as a plain list rather than three cards */}
+          <motion.div variants={item} className="mt-10 border-t border-rule">
+            {pillars.map((pillar) => (
+              <div key={pillar.title} className="border-b border-rule py-4 sm:flex sm:gap-10">
+                <div className="sm:w-52 sm:shrink-0">
+                  <p className="font-display text-[11px] font-semibold tracking-[0.16em] text-signal uppercase">
+                    {pillar.kicker}
+                  </p>
+                  <h3 className="mt-0.5 font-display text-lg font-bold text-fg">{pillar.title}</h3>
+                </div>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-muted sm:mt-0">{pillar.body}</p>
+              </div>
             ))}
-          </div>
+          </motion.div>
         </motion.div>
-
-        {/* ---------- Tech marquee ---------- */}
-        <div className="shrink-0 pb-6">
-          <div className="marquee">
-            <div className="marquee-track py-1">
-              {[...techMarquee, ...techMarquee].map((tech, i) => (
-                <span
-                  key={`${tech}-${i}`}
-                  className={`inline-flex items-center rounded-full px-4 py-1.5 font-display text-xs font-bold whitespace-nowrap ${TAG_STYLES[i % TAG_STYLES.length]}`}
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

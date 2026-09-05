@@ -27,7 +27,7 @@ export const pillars: Pillar[] = [
   {
     title: "IT Product Manager",
     kicker: "Strategy → Delivery",
-    body: "I turn operational problems into product decisions that improve flow, service, and value across global supply chains.",
+    body: "Product management is the skill executive leadership seeks me out for. I turn operational problems into product decisions that improve flow, service, and value across global supply chains.",
   },
   {
     title: "Technology Leader",
@@ -36,7 +36,7 @@ export const pillars: Pillar[] = [
   },
   {
     title: "Full Stack Engineer",
-    kicker: "Frontend to backend",
+    kicker: "Frontend to Backend",
     body: "I build from UI to APIs, from data to operations. I work with APIs, CI/CD, QA automation, and data visualization, so I know what is buildable and how it lands in production.",
   },
 ];
@@ -50,7 +50,7 @@ export interface PassionProject {
   liveUrl: string;
   liveLabel: string;
   repoUrl?: string;
-  accent: "blue" | "green";
+  accent: "signal" | "night";
 }
 
 export const passionProjects: PassionProject[] = [
@@ -64,7 +64,7 @@ export const passionProjects: PassionProject[] = [
     liveUrl: "https://icebrk-app-hueqcwb2frfygefy.southeastasia-01.azurewebsites.net/",
     liveLabel: "Play it live",
     repoUrl: "https://github.com/batodulio/icebrk",
-    accent: "blue",
+    accent: "signal",
   },
   {
     name: "RunWalkRun",
@@ -75,33 +75,15 @@ export const passionProjects: PassionProject[] = [
     tech: ["React", "Vite", "TypeScript", "PostgreSQL", "Vercel"],
     liveUrl: "https://runwalkrun.vercel.app/",
     liveLabel: "Open the app",
-    accent: "green",
+    accent: "night",
   },
-];
-
-export const techMarquee = [
-  "Microsoft Azure",
-  "Azure DevOps",
-  "CI/CD Pipelines",
-  "GitHub",
-  "PowerBI",
-  "Application Insights",
-  "App Services",
-  "Key Vaults",
-  "Ansible",
-  "Postman",
-  "TOGAF",
-  "Scrum",
-  "SAFe 5",
-  "APIs",
-  "Data Pipelines",
-  "Warehouse Management Systems",
 ];
 
 export interface Role {
   title: string;
   period: string;
   location?: string;
+  /** Text wrapped in `**` is rendered as a highlight — the outcome, not the activity. */
   bullets: string[];
 }
 
@@ -120,7 +102,7 @@ export const experience: Company[] = [
         title: "Senior Product Manager — Global Manufacturing IWS",
         period: "July 2026 – Present",
         bullets: [
-          "Driving digital product strategy for Global Manufacturing IWS, integrating people, process, and technology to deliver measurable operational excellence.",
+          "Driving **digital product strategy for Global Manufacturing IWS**, integrating people, process, and technology to deliver measurable operational excellence.",
         ],
       },
       {
@@ -128,13 +110,9 @@ export const experience: Company[] = [
         period: "July 2021 – July 2026",
         location: "Manila",
         bullets: [
-          "Spearheaded the product management and delivery of a Global Warehouse solution that resulted in $MM USD cost savings and productivity improvements — 200% growth in product adoption, from 30 warehouse sites to over 100 fulfillment and distribution centers globally, covering all P&G markets.",
-          "Led the integration of the product with over 50 consuming applications for automation, reporting, and AI — critical for unleashing the maximum potential of warehousing data and enabling data-driven decision-making.",
-          "Managed the Total Cost of Ownership (TCO) of the product, lowering implementation costs by 70% and delivering $MM USD in annual cost savings.",
-          "Optimized product implementation delivery by 50%, reducing installation time from 4 weeks to 2 weeks by leveraging Azure CI/CD Pipelines and GitHub.",
-          "Ensured 100% compliance with Technical Security, Cloud Security, and Vulnerability Protection policies — rolling out mitigations across 100+ sites with zero negative impact on operations.",
-          "Served as Subject Matter Expert of the product for enterprise-wide initiatives and service line priorities.",
-          "Mentored a cross-functional team of 30+ external and vendor resources, fostering a collaborative environment to execute business-critical initiatives.",
+          "Spearheaded the product management and delivery of a Global Warehouse solution that drove **$MM USD in cost savings** and **200% growth in product adoption** — from 30 warehouse sites to **over 100 fulfillment and distribution centers** globally, covering all P&G markets.",
+          "Led the integration of the product with **over 50 consuming applications** for automation, reporting, and AI, and managed its **Total Cost of Ownership** — **lowering implementation costs by 70%** and delivering $MM USD in annual savings.",
+          "Held **100% compliance** with Technical Security, Cloud Security, and Vulnerability Protection policies across **100+ sites with zero operational impact**, while **mentoring a cross-functional team of 30+** external and vendor resources.",
         ],
       },
       {
@@ -142,10 +120,10 @@ export const experience: Company[] = [
         period: "July 2021 – July 2022",
         location: "Manila",
         bullets: [
-          "Championed Warehouse architectural standards aligned with enterprise frameworks (e.g., TOGAF), driving improvements in compliance, performance, and maintainability across 20+ warehousing applications.",
-          "Architected and optimized Azure-based solutions — dynamic gateways, failover mechanisms, and robust data pipelines — streamlining global supply chain operations and reducing operational costs.",
-          "Engineered seamless integration of on-premise Warehouse Management Systems with Microsoft Azure Cloud, achieving real-time data synchronization with enhanced scalability and security.",
-          "Acted as Platform Manager accountable for 200+ Azure resource groups and 1,000+ resources, including 400+ databases, adopted across 90+ sites at 100% compliance with cloud and network standards.",
+          "Championed **Warehouse architectural standards** aligned with enterprise frameworks (e.g., TOGAF), driving improvements in compliance, performance, and maintainability across **20+ warehousing applications**.",
+          "Architected and optimized **Azure-based solutions** — dynamic gateways, failover mechanisms, and robust data pipelines — streamlining global supply chain operations and reducing operational costs.",
+          "Engineered seamless integration of on-premise Warehouse Management Systems with Microsoft Azure Cloud, achieving **real-time data synchronization** with enhanced scalability and security.",
+          "Acted as **Platform Manager** accountable for **200+ Azure resource groups and 1,000+ resources**, including 400+ databases, adopted across 90+ sites at **100% compliance** with cloud and network standards.",
         ],
       },
     ],
@@ -159,17 +137,17 @@ export const experience: Company[] = [
         period: "November 2020 – June 2021",
         location: "Philippines",
         bullets: [
-          "Provided expert-level support for advanced application configuration and systems knowledge — a crucial role in incident investigation and break-fix resolution for critical issues.",
-          "Managed application services for continuous deployment, collaborating globally with vendors, solution architects, and application users to ship enhancements and fixes that increased business application efficiency.",
+          "Provided expert-level support for advanced application configuration and systems knowledge — a crucial role in **incident investigation and break-fix resolution** for critical issues.",
+          "Managed application services for **continuous deployment**, collaborating globally with vendors, solution architects, and application users to ship enhancements and fixes that increased business application efficiency.",
         ],
       },
       {
         title: "Software Engineer, Drilling and Completions",
         period: "June 2019 – January 2021",
         bullets: [
-          "Orchestrated the end-to-end API product lifecycle — planning, development, operations — with Azure-based CI/CD using Azure DevOps, App Services, Key Vaults, Ansible, and Application Insights.",
-          "Led API Quality Assurance through automated, load, performance, smoke, and unit testing protocols.",
-          "Directed Scrum ceremonies and practices, and developed data visualization solutions with Application Insights and PowerBI to monitor application consumption and status.",
+          "Orchestrated the **end-to-end API product lifecycle** — planning, development, operations — with Azure-based CI/CD using Azure DevOps, App Services, Key Vaults, Ansible, and Application Insights.",
+          "Led **API Quality Assurance** through automated, load, performance, smoke, and unit testing protocols.",
+          "Directed **Scrum ceremonies** and practices, and developed data visualization solutions with Application Insights and PowerBI to monitor application consumption and status.",
         ],
       },
       {
@@ -177,7 +155,7 @@ export const experience: Company[] = [
         period: "November 2018 – May 2019",
         location: "Ayala, Makati, Philippines",
         bullets: [
-          "Spearheaded data visualization solutions with Azure Application Insights and PowerBI, enabling real-time monitoring of application consumption and status — empowering leadership with data-driven decisions.",
+          "Spearheaded **data visualization solutions** with Azure Application Insights and PowerBI, enabling **real-time monitoring** of application consumption and status — empowering leadership with data-driven decisions.",
         ],
       },
     ],
@@ -189,7 +167,7 @@ export const experience: Company[] = [
         title: "Student Council President — College of Computing and Information Technologies",
         period: "January 2018 – January 2019",
         bullets: [
-          "Represented the organization in all university activities and oversaw key events — software festivals, data privacy seminars, and charitable donation drives — enriching student experience and community welfare.",
+          "**Represented the organization** in all university activities and oversaw key events — software festivals, data privacy seminars, and charitable donation drives — enriching student experience and community welfare.",
         ],
       },
     ],
